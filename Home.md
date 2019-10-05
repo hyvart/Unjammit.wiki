@@ -1,1 +1,7 @@
-Welcome to the Unjammit wiki!
+# Index
+
+## User Manual
+- [Installation](Installation)
+
+## Specifications
+- [JCF Archive Format Specification](JcfArchiveFormat)
