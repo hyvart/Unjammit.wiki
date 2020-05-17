@@ -35,12 +35,13 @@ For each GUID-prefixed file, such GUID relates it to a particular track (instrum
 [AIFF-C](https://en.wikipedia.org/wiki/Audio_Interchange_File_Format) encoded lossless audio track.
 
 ## Score Images `{GUID}_jcfn_{digit}{digit}`
-PNG image files representing the score (`jcfn`) or tablature (`jcft`) transcriptions for the instrument part.
+PNG image files representing the score (`jcfn`) or tablature (`jcft`) transcriptions for the instrument part.\
 The files are meant to be displayed as a single continuous score.
-Each image's dimensions are `724 × 1024`.
+
+Each image's dimensions are `724 × 1024` (`181 x 256` proportion).
 
 ## ANLX File `{GUID}_anlx`
-Who knows?
+*unknown*
 
 ## Main metadata file `info.plist`
 [Apple Property List](https://en.wikipedia.org/wiki/Property_list) containing the main song metadata:
@@ -73,34 +74,48 @@ The metronome click track is generated from this file.
 Pretty self-descriptive.
 
 ## Ghost Notes `ghost.plist`
-?
+*unknown*
 
 ## Waveform `music.waveform`
-?
+*unknown*
 
 ## Nowline File `nowline.nodes`
-?
+*unknown*
 
 ## Patches File
-?
+*unknown*
 
 ## Song Sections `sections.plist`
 Song parts to allow direct browsing by the Jammit-compatible player.
 
-## Tracks List
-Metadata for each of the tracks in the JCF archive:
+## Tracks List `tracks.plist`
+Metadata for each of the tracks in the JCF archive.
 
-### Audio Track `JMFileTrack`
-Matched by a JCFX file.
+### `class`
+Track class name
+| Class name     | Description                               |
+| -------------  | ----------------------------------------- |
+| `JMFileTrack`  | [Audio Track](#Audio-Track-`{GUID}_jcfx`) |
+| `JMClickTrack` | Generated during playback                 |
+| `JMInputTrack` | Represents the user input/record track    |
+| `JMEmptyTrack` | *unknown*                                 |
 
-### JMClickTrack
-Generated during playback.
+### `identifier`
+GUID track identifier
 
-### JMInputTrack
-Represents the user input/record track.
+### `title`
+Track instrument display name
 
-### JMEmptyTrack
-?
+### `scoreSystemHeight`
+Appears only in file tracks.\
+Height of each staff system.
+
+### `scoreSystemInterval`
+Appears only in file tracks.\
+Staff system offset base.
+
+Determines the score cursor vertical position by:\
+*offset(beat index)* = **_ScoreSystemInterval_** * *row(Nodes<sub>beat index</sub>)*
 
 ## User File `user.plist`
-?
+*unknown*
