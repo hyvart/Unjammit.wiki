@@ -1,7 +1,7 @@
-# Index
+# Unjammit! Online Documentation
 
-## User Manual
-- [Installation](Installation)
+## Instructions
+- [User Manual](UserManual/README.md)
 
 ## Specifications
 - [JCF Format Specification](JcfFormat)
