@@ -4,4 +4,4 @@
 - [Installation](Installation)
 
 ## Specifications
-- [JCF Archive Format Specification](JcfArchiveFormat)
+- [JCF Format Specification](JcfFormat)
